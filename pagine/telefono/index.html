@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<meta name="theme-color" content="#0c3b34">
+<meta name="format-detection" content="telephone=no">
+<title>Sottotraccia</title>
+<link rel="icon" href="/icona.svg">
+<link rel="stylesheet" href="/telefono.css">
+<script src="/nosleep.min.js" defer></script>
+</head>
+<body data-vista="attesa">
+
+<div id="fondale"></div>
+
+<header id="cima" hidden>
+  <div id="io"></div>
+  <p id="punti"></p>
+</header>
+
+<main>
+  <section id="attesa"><p>Mi collego al gioco…</p></section>
+
+  <section id="ingresso">
+    <h1 class="nome-gioco"></h1>
+    <form id="entra" autocomplete="off">
+      <div id="campo-stanza" hidden>
+        <label for="stanza">Codice che vedi sulla TV</label>
+        <input id="stanza" type="text" maxlength="4" autocapitalize="characters" autocorrect="off" spellcheck="false" enterkeyhint="next">
+      </div>
+      <label for="nome">Come ti chiami?</label>
+      <input id="nome" name="nome" type="text" maxlength="16" enterkeyhint="go" autocapitalize="words" spellcheck="false" required>
+      <div class="foto">
+        <span id="anteprima"></span>
+        <div>
+          <label class="bottone secondario" for="foto" id="scegli">Scegli una foto</label>
+          <input id="foto" type="file" accept="image/*" class="invisibile">
+          <button type="button" id="togli" class="collegamento" hidden>Togli la foto</button>
+          <p id="facoltativa">Se vuoi: senza foto avrai l'omino bianco.</p>
+        </div>
+      </div>
+      <button class="bottone" type="submit">Entra</button>
+    </form>
+  </section>
+
+  <section id="lobby">
+    <div id="pannello-capo">
+      <h1>Sei l'host</h1>
+      <p id="quanti-siamo"></p>
+      <div class="quante">
+        <p id="etichetta-quante">Quante canzoni?</p>
+        <div class="contatore" role="group" aria-labelledby="etichetta-quante">
+          <button type="button" id="meno" aria-label="Una canzone in meno">−</button>
+          <output id="quante"></output>
+          <button type="button" id="piu" aria-label="Una canzone in più">+</button>
+        </div>
+        <p id="massimo"></p>
+      </div>
+      <label class="interruttore">
+        <span><b>No indizi</b><small>Più difficile: gli indizi non compaiono mai.</small></span>
+        <input type="checkbox" id="senza-indizi" role="switch">
+        <i aria-hidden="true"></i>
+      </label>
+      <p id="impedimento" class="cartello" role="status"></p>
+      <button type="button" class="bottone" id="avvia">Avvia la partita</button>
+    </div>
+    <div id="pannello-ospite">
+      <h1>Sei dentro!</h1>
+      <p id="attesa-capo"></p>
+    </div>
+    <button type="button" class="collegamento" id="esci">Esci e cambia nome o foto</button>
+  </section>
+
+  <section id="gioco">
+    <div id="traccia">
+      <div id="scia" aria-hidden="true"></div>
+      <p id="canzone"></p>
+      <div id="tacche" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+      <h1 id="nome-traccia"></h1>
+    </div>
+    <form id="risposta" autocomplete="off">
+      <label for="titolo">Che canzone è?</label>
+      <input id="titolo" type="text" maxlength="120" placeholder="Titolo" enterkeyhint="send" autocapitalize="off" autocorrect="off" spellcheck="false">
+      <div class="affiancati">
+        <button class="bottone" type="submit">Rispondi</button>
+        <button class="bottone secondario" type="button" id="passa">Passo</button>
+      </div>
+    </form>
+    <div id="esito" role="status"></div>
+    <div id="indizi"><h2>Indizi</h2><ul></ul></div>
+  </section>
+
+  <section id="svelata">
+    <img id="copertina" alt="">
+    <div>
+      <p>Era</p>
+      <h1 id="era"></h1>
+      <p id="artista"></p>
+    </div>
+    <div id="com-e-andata"></div>
+    <p id="poi"></p>
+    <button type="button" class="bottone" id="prossima"></button>
+  </section>
+
+  <section id="finale">
+    <p>Sei arrivato</p>
+    <h1 id="posto"></h1>
+    <p id="bilancio"></p>
+    <button type="button" class="bottone" id="in-lobby">Torna alla lobby</button>
+    <p id="aspetta-capo"></p>
+  </section>
+</main>
+
+<footer id="telecomando" hidden>
+  <p>Musica</p>
+  <div>
+    <button type="button" data-azione="dacapo" aria-label="Da capo"></button>
+    <button type="button" data-azione="indietro" aria-label="Indietro di 5 secondi"></button>
+    <button type="button" data-azione="suona" aria-label="Pausa o riprendi"></button>
+    <button type="button" data-azione="avanti" aria-label="Avanti di 5 secondi"></button>
+  </div>
+  <button type="button" class="collegamento" id="salta">Salta la traccia per tutti</button>
+</footer>
+
+<div id="scollegato" role="status" hidden>
+  <p>Collegamento perso: ci riprovo…</p>
+</div>
+<div id="errore" role="alert" hidden></div>
+
+<script src="/telefono.js" defer></script>
+</body>
+</html>

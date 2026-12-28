@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0c3b34">
+<meta name="format-detection" content="telephone=no">
+<title>Piattaforma canzoni - Sottotraccia</title>
+<link rel="icon" href="/icona.svg">
+<link rel="stylesheet" href="/canzoni.css">
+<script src="/nosleep.min.js" defer></script>
+</head>
+<body data-vista="attesa">
+
+<section id="porta">
+  <div id="fondale"></div>
+  <div class="nome-gioco"></div>
+  <div id="cartello" aria-live="polite">
+    <h1>Mi collego al gioco…</h1>
+    <p></p>
+    <button type="button" class="bottone" id="entra" hidden>Entra</button>
+  </div>
+  <p id="per-giocare" hidden>Sei qui per giocare? <a href="/gioca">Vai alla pagina dei giocatori</a></p>
+</section>
+
+<div id="dentro">
+  <header>
+    <div id="onde"></div>
+    <span id="marchio"></span>
+    <h1>Piattaforma canzoni</h1>
+    <button type="button" id="esci">Esci</button>
+  </header>
+
+  <div id="esiti" role="status" aria-live="polite"></div>
+
+  <main>
+    <section id="nuova" aria-labelledby="titolo-nuova">
+      <h2 id="titolo-nuova">Nuova canzone</h2>
+      <div id="caricatore">
+        <label for="file" id="zona"></label>
+        <input id="file" type="file" class="invisibile" multiple accept="audio/*,.mp3,.m4a,.aac,.wav,.flac,.ogg,.oga,.opus,.wma,.aif,.aiff">
+        <div id="caricamento" hidden>
+          <p></p>
+          <progress max="1"></progress>
+        </div>
+        <p id="scarto" class="errore" role="alert" hidden></p>
+      </div>
+      <div id="modulo-nuova"></div>
+      <div id="dal-computer" hidden>
+        <h3>Hai già le canzoni sul computer?</h3>
+        <p>Porta qui quelle del gioco di casa, con le tracce già fatte: scegli la cartella «canzoni» che sta dentro la cartella del gioco.</p>
+        <input id="cartella" type="file" class="invisibile" webkitdirectory multiple>
+        <label class="bottone chiaro piccolo" for="cartella">Scegli la cartella</label>
+        <p class="nota" role="status"></p>
+        <progress max="1" hidden></progress>
+      </div>
+    </section>
+
+    <section id="elenco" aria-labelledby="titolo-elenco">
+      <h2 id="titolo-elenco"></h2>
+      <p id="quante-mancano"></p>
+      <div id="da-rifare" hidden>
+        <p></p>
+        <button type="button" class="bottone piccolo">Rifai le tracce</button>
+      </div>
+      <ul></ul>
+      <p id="spazio" class="nota"></p>
+    </section>
+  </main>
+
+  <dialog id="modifica" aria-labelledby="titolo-modifica"></dialog>
+  <dialog id="conferma" aria-labelledby="titolo-conferma"></dialog>
+</div>
+
+<div id="spento" role="alert" hidden>Internet non risponde. Questa pagina riparte da sola appena torna.</div>
+
+<script src="/canzoni.js" defer></script>
+</body>
+</html>
