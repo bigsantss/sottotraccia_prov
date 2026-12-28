@@ -1,0 +1,154 @@
+/* Colori, caratteri e pezzi comuni a tutte le pagine.
+   Il colore dice il numero della traccia: sempre gli stessi cinque, nello stesso ordine. */
+
+/* Ai caratteri è stata tolta la tabella HVAR, che è facoltativa: i browser delle TV del 2019 e del
+   2020 la leggono male e accavallano le lettere. */
+@font-face {
+  font-family: Anybody;
+  src: url(/caratteri/anybody.woff2) format('woff2');
+  font-weight: 100 900;
+  font-stretch: 50% 150%;
+}
+@font-face {
+  font-family: Anybody;
+  src: url(/caratteri/anybody-ext.woff2) format('woff2');
+  font-weight: 100 900;
+  font-stretch: 50% 150%;
+  unicode-range: U+100-130, U+132-151, U+154-1D4, U+1DD-1F9, U+1FC-229, U+1E00-1EFF, U+2DB;
+}
+@font-face {
+  font-family: Atkinson;
+  src: url(/caratteri/atkinson.woff2) format('woff2');
+  font-weight: 200 800;
+}
+@font-face {
+  font-family: Atkinson;
+  src: url(/caratteri/atkinson-ext.woff2) format('woff2');
+  font-weight: 200 800;
+  unicode-range: U+100-130, U+132-151, U+154-1D4, U+1DD-1F9, U+1FC-229, U+1E00-1EFF, U+2DB;
+}
+
+:root {
+  --bottiglia: #0c3b34;
+  --fondo: #07261f;
+  --vetro: #165349;
+  --panna: #fff8e8;
+  --t1: #ff6f3d;
+  --t2: #ffc440;
+  --t3: #ff9fbc;
+  --t4: #8fcbfa;
+  --t5: var(--panna);
+  --testo: Atkinson, 'Segoe UI', system-ui, sans-serif;
+  --titolo: Anybody, 'Arial Black', sans-serif;
+  --scatto: cubic-bezier(0.2, 0.9, 0.25, 1);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+* {
+  margin: 0;
+}
+html {
+  -webkit-text-size-adjust: 100%;
+}
+body {
+  font-family: var(--testo);
+  line-height: 1.4;
+  background: var(--bottiglia);
+  color: var(--panna);
+}
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+button {
+  cursor: pointer;
+  border: 0;
+  background: none;
+  padding: 0;
+}
+button:disabled {
+  cursor: not-allowed;
+}
+ul,
+ol {
+  list-style: none;
+  padding: 0;
+}
+img,
+svg,
+canvas {
+  display: block;
+}
+[hidden] {
+  display: none !important;
+}
+:focus-visible {
+  outline: 3px solid var(--t2);
+  outline-offset: 3px;
+}
+.invisibile {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Il nome del gioco, tagliato in cinque tracce. --passo le sfalsa. */
+.logo {
+  position: relative;
+  display: inline-block;
+  font: 900 1em/0.675 var(--titolo);
+  font-stretch: 100%;
+  white-space: nowrap;
+  text-transform: uppercase;
+  --passo: 0;
+}
+.logo > span {
+  position: absolute;
+  inset: 0;
+  color: var(--colore);
+  clip-path: inset(var(--sopra) -100% var(--sotto) -100%);
+  transform: translateX(calc(var(--passo) * var(--spinta)));
+  transition: transform 0.7s var(--scatto);
+}
+.logo > span > i {
+  position: relative;
+  top: 0.06em;
+  font-style: normal;
+}
+.logo > .misura {
+  position: static;
+  visibility: hidden;
+}
+.logo > span:nth-of-type(1) { --colore: var(--t1); --sopra: -20%; --sotto: 79.6%; --spinta: -0.5em; }
+.logo > span:nth-of-type(2) { --colore: var(--t2); --sopra: 20%; --sotto: 59.6%; --spinta: 0.34em; transition-delay: 0.05s; }
+.logo > span:nth-of-type(3) { --colore: var(--t3); --sopra: 40%; --sotto: 39.6%; --spinta: -0.22em; transition-delay: 0.1s; }
+.logo > span:nth-of-type(4) { --colore: var(--t4); --sopra: 60%; --sotto: 19.6%; --spinta: 0.48em; transition-delay: 0.15s; }
+.logo > span:nth-of-type(5) { --colore: var(--t5); --sopra: 80%; --sotto: -20%; --spinta: -0.38em; transition-delay: 0.2s; }
+
+.ritratto {
+  border-radius: 50%;
+  background: var(--vetro);
+  object-fit: cover;
+  flex: none;
+  overflow: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
+  }
+}

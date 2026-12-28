@@ -1,0 +1,56 @@
+/* La pagina con cui si sblocca uno schermo nuovo. */
+
+main {
+  max-width: 600px;
+  min-height: 100vh;
+  margin: 0 auto;
+  padding: max(9vh, 28px) 20px 28px;
+  display: grid;
+  gap: 9vh;
+  align-content: start;
+}
+.nome-gioco {
+  font-size: min(10.4vw, 58px);
+  line-height: 0;
+}
+form,
+section {
+  display: grid;
+  gap: 14px;
+}
+h1 {
+  font: 900 40px/1.05 var(--titolo);
+  margin-bottom: 8px;
+}
+label {
+  font-size: 22px;
+  font-weight: 700;
+}
+input:not([hidden]) {
+  width: 100%;
+  border: 0;
+  border-radius: 0;
+  padding: 16px 18px;
+  background: var(--panna);
+  color: var(--fondo);
+  font-size: 24px;
+  appearance: none;
+}
+.bottone {
+  background: var(--panna);
+  color: var(--fondo);
+  padding: 17px 20px;
+  font-size: 21px;
+  font-weight: 700;
+}
+.bottone:disabled {
+  opacity: 0.6;
+}
+section p {
+  font-size: 20px;
+}
+#errore {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--t2);
+}

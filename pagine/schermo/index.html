@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sottotraccia</title>
+<link rel="icon" href="/icona.svg">
+<link rel="stylesheet" href="/schermo.css">
+<script>
+// Chi apre l'indirizzo dal telefono vuole giocare, non fare da maxischermo.
+if (/iPhone|Android.+Mobile/.test(navigator.userAgent) && location.search.indexOf('schermo') < 0) location.replace('/gioca' + location.search);
+</script>
+</head>
+<body>
+<p id="vecchio" style="padding:8% 10%;font:bold 28px/1.4 sans-serif;color:#fff8e8">Apro Sottotraccia…<br>Se resta questa scritta, il browser di questa TV è troppo vecchio per il gioco: usa un computer, una chiavetta TV recente o una console collegata alla TV.</p>
+<main id="palco" data-fase="spento">
+
+  <section id="lobby" class="piano" aria-label="Lobby">
+    <div class="ingresso">
+      <h1 id="nome-gioco"></h1>
+      <div class="invito">
+        <div id="qr" role="img" aria-label="Codice QR per entrare con il telefono"></div>
+        <div class="istruzioni">
+          <p class="forte">Inquadra il codice con il telefono</p>
+          <p>Va bene qualsiasi connessione, anche i dati mobili.</p>
+          <p id="a-mano" class="piccolo">oppure apri <strong></strong> e scrivi il codice <strong></strong></p>
+        </div>
+      </div>
+    </div>
+    <div class="in-lobby">
+      <h2 id="conta"></h2>
+      <ul id="giocatori"></ul>
+      <p id="vuota">Ancora nessuno.<br>Il primo che entra è l'host.</p>
+    </div>
+    <div id="fondo-lobby">
+      <p id="stato-lobby"></p>
+      <div id="canzoni">
+        <div>
+          <h2></h2>
+          <p>PUÒ USARLO SOLO UNO ALLA VOLTA!</p>
+          <button type="button" id="sblocca" hidden>Sblocca il codice</button>
+        </div>
+        <div id="qr-canzoni"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="svelata" class="piano" aria-label="La canzone">
+    <div id="copertina"></div>
+    <div class="scheda">
+      <h2 id="titolo"></h2>
+      <p id="artista"></p>
+      <div id="chi"></div>
+    </div>
+  </section>
+
+  <section id="classifica" class="piano" aria-label="Classifica">
+    <h2>Classifica</h2>
+    <ol></ol>
+  </section>
+
+  <section id="fasce" aria-label="Tracce: clicca o trascina per spostarti nella musica">
+    <div id="testina" role="slider" tabindex="0" aria-label="Posizione" aria-valuemin="0"></div>
+  </section>
+
+  <header id="testata">
+    <p id="numero"></p>
+    <p id="regola">Senza indizi</p>
+    <button id="termina" type="button">Termina la partita</button>
+    <button id="intero" type="button" title="Schermo intero (F)" aria-label="Schermo intero"></button>
+  </header>
+
+  <footer id="regia">
+    <div id="linea" role="slider" tabindex="0" aria-label="Posizione nella canzone" aria-valuemin="0"><i></i><i></i><i></i><i></i><i></i></div>
+    <div id="trasporto">
+      <button type="button" data-azione="dacapo" title="Da capo" aria-label="Da capo"></button>
+      <button type="button" data-azione="indietro" title="Indietro di 5 secondi (freccia sinistra)" aria-label="Indietro di 5 secondi"></button>
+      <button type="button" data-azione="suona" title="Pausa (barra spaziatrice)" aria-label="Pausa"></button>
+      <button type="button" data-azione="avanti" title="Avanti di 5 secondi (freccia destra)" aria-label="Avanti di 5 secondi"></button>
+      <p id="tempo"></p>
+      <label id="volume" title="Volume"><span class="invisibile">Volume</span><input type="range" min="0" max="1" step="0.01"></label>
+    </div>
+    <div id="sala"><ul></ul></div>
+    <button id="prosegui" type="button"></button>
+  </footer>
+
+  <section id="sipario" aria-label="Benvenuto">
+    <div id="insegna"></div>
+    <div class="avvio">
+      <p id="slogan">Indovina la canzone, una traccia alla volta.</p>
+      <button id="accendi" type="button" title="Apri la lobby" aria-label="Apri la lobby" hidden></button>
+    </div>
+    <div id="serratura" hidden>
+      <div>
+        <h2>Questo schermo è nuovo</h2>
+        <p>Inquadra il codice e scrivi la password sul telefono. Serve solo la prima volta.</p>
+        <form autocomplete="off">
+          <label for="password">Oppure scrivila qui:</label>
+          <input id="password" type="password" autocomplete="off">
+          <button type="submit">Sblocca</button>
+        </form>
+        <p id="errore-password" role="alert"></p>
+      </div>
+      <div id="qr-serratura" role="img" aria-label="Codice QR per sbloccare lo schermo"></div>
+    </div>
+    <div id="mancanze" hidden>
+      <h2>Manca ancora qualcosa su Vercel</h2>
+      <ul></ul>
+      <p>Poi vai in Deployments, apri i tre puntini dell'ultimo e premi Redeploy. Alla fine ricarica questa pagina.</p>
+    </div>
+  </section>
+
+  <div id="avviso" role="alertdialog" aria-live="assertive" hidden></div>
+</main>
+<script src="/schermo.js" defer></script>
+</body>
+</html>
