@@ -1,2 +1,0 @@
-# sottotraccia
-Sottotraccia official game
