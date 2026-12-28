@@ -1,0 +1,54 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "installCommand": "npm ci --ignore-scripts",
+  "buildCommand": "node costruisci.mjs",
+  "outputDirectory": "public",
+  "cleanUrls": true,
+  "regions": [
+    "fra1"
+  ],
+  "functions": {
+    "api/gioco.mjs": {
+      "maxDuration": 60
+    },
+    "api/ascolto.mjs": {
+      "maxDuration": 300,
+      "includeFiles": "node_modules/@ffmpeg-installer/linux-x64/ffmpeg"
+    },
+    "api/officina.mjs": {
+      "maxDuration": 300,
+      "includeFiles": "{modello/**,node_modules/@ffmpeg-installer/linux-x64/ffmpeg,node_modules/onnxruntime-node/bin/napi-v6/linux/x64/**}",
+      "excludeFiles": "node_modules/onnxruntime-node/bin/napi-v6/{darwin,win32,linux/arm64}/**"
+    },
+    "api/cura.mjs": {
+      "maxDuration": 60
+    }
+  },
+  "crons": [
+    {
+      "path": "/api/cura",
+      "schedule": "23 5 * * *"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/(caratteri|suoni)/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    }
+  ]
+}
